@@ -82,7 +82,9 @@ test('요청한 장면: 말풍선 대사와 장면 인물', async () => {
   const { SCENE_PROPS } = await import('../src/data/scenes.js');
   const say = (ch) => SCENE_PROPS[ch].filter((p) => p.say).map((p) => p.say);
   assert.deepEqual(say(1), ['안수한다...']);
-  assert.deepEqual(say(5), ['입에는 다나 배에는 쓰다']);
+  assert.deepEqual(say(5), [], '5장에는 말풍선 없음');
+  assert.ok(SCENE_PROPS[5].some((p) => p.kind === 'jesusScroll'), '5장: 예수님이 봉한 책을 받으심');
+  assert.deepEqual(say(10), ['입에는 다나 배에는 쓰다'], '10장으로 이동');
   assert.deepEqual(say(12), ['이겼다!']);
   assert.deepEqual(say(19), ['드디어 혼인이구나']);
   assert.deepEqual(SCENE_PROPS[2].map((p) => p.label), ['에베소', '서머나', '버가모', '두아디라']);

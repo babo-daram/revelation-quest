@@ -329,3 +329,7 @@ ul.plain { padding-left: 18px; margin: 6px 0; }
 
 .tile-npc { position: relative; }
 .tile-npc .harp { position: absolute; right: -2px; bottom: 0; font-style: normal; font-size: 55%; }
+
+.prop-fig.receive .sealed { position: absolute; top: -6%; left: 50%; transform: translateX(-50%) rotate(-8deg); font-size: clamp(14px, 4.4vw, 24px); line-height: 1; display: flex; flex-direction: column; align-items: center; z-index: 2; }
+.prop-fig.receive .sealed i { font-style: normal; font-size: 22%; color: #c0392b; letter-spacing: -1px; margin-top: -10%; }
+.prop-fig.receive .prop-label { bottom: -14px; }

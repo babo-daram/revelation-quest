@@ -87,18 +87,32 @@ export const SCENE_MAPS = {
     'TS..ggg....BT',
     'TTTTTTTTTTTTT',
   ],
-  // 5장: 보좌와 일곱 인으로 봉한 두루마리, 보좌 앞에 선 어린양, 수많은 천사와 장로들 (5:1-11)
+  // 5장: 보좌에 앉으신 이의 오른손에서 일곱 인으로 봉한 책을 받으시는 예수님, 네 생물, 수많은 천사와 장로들 (5:1-11)
   5: [
     'TTTTTTTTTTTTT',
     'TNN.LXXXO.NNT',
     'TNN..XXX..NNT',
     'TNN.M.X.A.NNT',
-    'TEE.E.E.E.EET',
+    'TEE.E.X.E.EET',
     'Tg.g.g.g.g.gT',
     'T..g...g...gT',
-    'Tg...gg..XggT',
+    'Tg...gg..gggT',
     'Tgg.g...g..gT',
     'TS...gg....BT',
+    'TTTTTTTTTTTTT',
+  ],
+  // 10장: 꿀 언덕 — 작은 책을 받아먹은 이 (10:9-10)
+  10: [
+    'TTTTTTTTTTTTT',
+    'TSggg.ggggggT',
+    'Tggg...cgg..T',
+    'Tgg.....g..BT',
+    'Tgg..ggg.c..T',
+    'Tg.ggggg..T.T',
+    'TgTggggg.TTTT',
+    'Tgg...g...T.T',
+    'T.gTT.X.T.c.T',
+    'T...T..TTT..T',
     'TTTTTTTTTTTTT',
   ],
   // 12장: 별의 하늘섬, 용과 맞서 싸우는 흰 옷 입은 아이
@@ -177,10 +191,10 @@ export const SCENE_PROPS = {
   ],
   4: [{ x: 5, y: 1, w: 3, h: 2, kind: 'throne', name: '보좌에 앉으신 이' }],
   5: [
-    { x: 5, y: 1, w: 3, h: 2, kind: 'throne', scroll: true, name: '보좌에 앉으신 이' },
-    { x: 6, y: 3, w: 1, h: 1, kind: 'lamb', name: '어린양' },
-    { x: 9, y: 7, w: 1, h: 1, kind: 'booker', name: '책을 받아먹은 이', say: '입에는 다나 배에는 쓰다', ref: '계 10:10' },
+    { x: 5, y: 1, w: 3, h: 2, kind: 'throne', name: '보좌에 앉으신 이' },
+    { x: 6, y: 3, w: 1, h: 2, kind: 'jesusScroll', name: '예수님', label: '일곱 인으로 봉한 책' },
   ],
+  10: [{ x: 6, y: 8, w: 1, h: 1, kind: 'booker', name: '책을 받아먹은 이', say: '입에는 다나 배에는 쓰다', ref: '계 10:10' }],
   12: [
     { x: 7, y: 3, w: 2, h: 2, kind: 'dragon', name: '용' },
     { x: 4, y: 4, w: 1, h: 1, kind: 'child', name: '흰 옷 입은 아이', say: '이겼다!' },

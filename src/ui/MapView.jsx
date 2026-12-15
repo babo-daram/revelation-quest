@@ -141,6 +141,15 @@ export function PropArt({ p }) {
     case 'child': return <div className="prop-fig"><Glow size="140%" /><Avatar avatar={NPC.child} size="fill" /></div>;
     case 'temple': return <Temple />;
     case 'jesus': return <div className="prop-fig tall"><Glow size="160%" /><Avatar avatar={NPC.jesus} size="fill" /></div>;
+    case 'jesusScroll': // 5:7 보좌에 앉으신 이의 오른손에서 책을 취하심
+      return (
+        <div className="prop-fig tall receive">
+          <Glow size="160%" />
+          <Avatar avatar={NPC.jesus} size="fill" />
+          <span className="sealed">📜<i>●●●●●●●</i></span>
+          {p.label && <div className="prop-label small">{p.label}</div>}
+        </div>
+      );
     case 'rider':
       return (
         <div className="prop-rider">
