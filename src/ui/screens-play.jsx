@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useGame, Header, QuestionView, reportAnswer, Bar, Modal, Stars } from './common.jsx';
 import Sprite from './Sprite.jsx';
 import Avatar from './Avatar.jsx';
+import MapView, { talkingProp } from './MapView.jsx';
+import { WALKABLE, JEWELS } from '../data/scenes.js';
 import { REGIONS, regionById } from '../data/regions.js';
 import { SPECIES, GRADES, ELEMENTS, statsOf } from '../data/species.js';
 import { buildQuestion, pickVerse, nextVerseOf } from '../engine/questions.js';
@@ -11,13 +13,11 @@ import { refOf, textOf } from '../data/verses.js';
 
 let recentCaptureVerses = []; // 최근 5개 구절은 다시 안 나오도록
 
-const tileEmoji = (theme, t) => ({ T: theme.T, c: theme.c, B: theme.B }[t] || '');
-const themeVars = (th) => ({ '--path': th.path, '--grass': th.grass, '--grass2': th.grass2, '--block': th.block, '--water': th.water });
 
 // 지역 카드용 작은 지도
 export function MiniMap({ region, size = 4 }) {
   const th = region.theme;
-  const color = { T: th.block, c: th.path, w: th.water, g: th.grass, '.': th.path, S: th.path, B: '#e86a6a' };
+  const color = { T: th.block, c: th.path, w: th.water, g: th.grass, '.': th.path, S: th.path, B: '#e86a6a', G: '#cfefff', I: '#ffd9b0', Y: '#f2cf5b', W: '#fffaf0', P: '#ffffff', J: JEWELS[0], D: '#c8955a', X: '#f1c232' };
   const rows = region.map;
   return (
     <svg className="minimap" viewBox={`0 0 ${rows[0].length} ${rows.length}`} width={rows[0].length * size} height={rows.length * size} shapeRendering="crispEdges" aria-hidden="true">
@@ -25,7 +25,6 @@ export function MiniMap({ region, size = 4 }) {
     </svg>
   );
 }
-const BLOCKED = new Set(['T', 'c', 'w']);
 
 // ───────── 모험하기 ─────────
 export function Adventure({ back, startBattle }) {
@@ -73,7 +72,7 @@ function findStart(map) {
 function RegionMap({ region, back, startBattle }) {
   const { state, dispatch } = useGame();
   const [pos, setPos] = useState(() => {
-    try { const s = JSON.parse(sessionStorage.getItem('rq.pos.' + region.id)); if (s) return s; } catch {}
+    try { const s = JSON.parse(sessionStorage.getItem('rq.pos.' + region.id)); if (s && WALKABLE.has(region.map[s.y]?.[s.x])) return s; } catch {} // 맵이 바뀌었으면 시작점으로
     return findStart(region.map);
   });
   const [encounter, setEncounter] = useState(null);
@@ -90,8 +89,10 @@ function RegionMap({ region, back, startBattle }) {
     if (dx) setFacingLeft(dx < 0);
     const nx = pos.x + dx, ny = pos.y + dy;
     const t = region.map[ny]?.[nx];
-    if (!t || BLOCKED.has(t)) return;
+    if (!t || !WALKABLE.has(t)) return;
     setPos({ x: nx, y: ny });
+    const talk = talkingProp(region, { x: nx, y: ny });
+    if (talk) setInfo(`💬 ${talk.name}: "${talk.say}"`);
     if (t === 'B') {
       if (ownedHere < region.bossRequires) {
         setInfo(`${region.theme.B} ${SPECIES[region.bossId].names[0]}: "이곳의 친구 ${region.bossRequires}종을 만나고 오너라." (현재 ${ownedHere}종 포획)`);
@@ -109,7 +110,7 @@ function RegionMap({ region, back, startBattle }) {
       dispatch({ type: 'ENCOUNTER', ...e });
       setEncounter(e);
     } else if (t === 'g') setInfo('풀숲이 바스락거려요…');
-    else setInfo('');
+    else if (!talk) setInfo('');
   };
 
   const moveRef = useRef(move);
@@ -127,13 +128,7 @@ function RegionMap({ region, back, startBattle }) {
   return (
     <div>
       <Header title={`${region.id}장 · ${region.title}`} onBack={back} right={<button className="btn ghost small" onClick={() => setShowLore(true)}>지역 정보</button>} />
-      <div className="map" style={{ gridTemplateColumns: `repeat(${region.map[0].length}, 1fr)`, ...themeVars(region.theme) }}>
-        {region.map.flatMap((row, y) => row.split('').map((t, x) => (
-          <div key={x + ',' + y} className={'tile t-' + (t === '.' || t === 'S' ? 'p' : t)}>
-            {pos.x === x && pos.y === y ? <span className="player"><Avatar avatar={state.player.avatar} size={40} flip={facingLeft} /></span> : tileEmoji(region.theme, t)}
-          </div>
-        )))}
-      </div>
+      <MapView region={region} pos={pos} playerAvatar={state.player.avatar} facingLeft={facingLeft} />
       <div className="info-line">{info}</div>
       <div className="dpad">
         <button onClick={() => move(0, -1)} aria-label="위">▲</button>

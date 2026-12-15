@@ -5,9 +5,9 @@ import { REGIONS } from '../src/data/regions.js';
 import { SPECIES } from '../src/data/species.js';
 import { inLibrary } from '../src/data/library.js';
 import { createStore } from '../src/engine/store.js';
+import { WALKABLE } from '../src/data/scenes.js';
 
-const BLOCK = new Set(['T', 'c', 'w']);
-function check(map) {
+function check(map, props = []) {
   const H = map.length, W = map[0].length;
   let S, B, sCount = 0, bCount = 0;
   map.forEach((row, y) => { assert.equal(row.length, W, '모든 줄 길이가 같아야 함'); [...row].forEach((t, x) => { if (t === 'S') { S = { x, y }; sCount++; } if (t === 'B') { B = { x, y }; bCount++; } }); });
@@ -19,8 +19,17 @@ function check(map) {
     if (p.x === B.x && p.y === B.y) reach = true;
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = p.x + dx, ny = p.y + dy;
-      if (nx < 0 || ny < 0 || nx >= W || ny >= H || seen.has(`${nx},${ny}`) || BLOCK.has(map[ny][nx])) continue;
+      if (nx < 0 || ny < 0 || nx >= W || ny >= H || seen.has(`${nx},${ny}`) || !WALKABLE.has(map[ny][nx])) continue;
       seen.add(`${nx},${ny}`); q.push({ x: nx, y: ny });
+    }
+  }
+  // 큰 그림 아래는 지나갈 수 없어야 하고, 말하는 인물 옆에는 갈 수 있어야 함
+  for (const p of props) {
+    for (let y = p.y; y < p.y + p.h; y++) for (let x = p.x; x < p.x + p.w; x++) assert.equal(map[y][x], 'X', `${p.kind} 아래 칸 (${x},${y})`);
+    if (p.say) {
+      let ok = false;
+      for (let y = p.y - 1; y <= p.y + p.h; y++) for (let x = p.x - 1; x <= p.x + p.w; x++) if (seen.has(`${x},${y}`)) ok = true;
+      assert.ok(ok, `${p.name}에게 다가갈 수 있어야 함`);
     }
   }
   return { reach, grass };
@@ -31,9 +40,10 @@ test('22개 지역 모두 플레이 가능하고 맵이 올바름', () => {
   for (const r of REGIONS) {
     assert.ok(r.available, `${r.id}장 열림`);
     assert.ok(r.theme, `${r.id}장 테마`);
-    const { reach, grass } = check(r.map);
+    const { reach, grass } = check(r.map, r.props);
     assert.ok(reach, `${r.id}장: 시작점에서 보스까지 갈 수 있어야 함`);
-    assert.ok(grass >= 10, `${r.id}장: 갈 수 있는 풀숲 ${grass}칸`);
+    assert.ok(grass >= 12, `${r.id}장: 갈 수 있는 풀숲 ${grass}칸`);
+    assert.ok(r.map[0].length >= 13 && r.map.length >= 11, `${r.id}장 맵 크기`);
   }
 });
 
@@ -66,4 +76,21 @@ test('지역에 들어가면 그 장 구절이 학습 목록에 추가되고, �
   assert.ok(Object.keys(store.getState().verses).length > before);
   store.dispatch({ type: 'BATTLE_END', battleId: 'b22', won: true, isBoss: true, regionId: 21, enemyLevel: 5, partyUids: [] });
   assert.ok(store.getState().regions[22].unlocked);
+});
+
+test('요청한 장면: 말풍선 대사와 장면 인물', async () => {
+  const { SCENE_PROPS } = await import('../src/data/scenes.js');
+  const say = (ch) => SCENE_PROPS[ch].filter((p) => p.say).map((p) => p.say);
+  assert.deepEqual(say(1), ['안수한다...']);
+  assert.deepEqual(say(5), ['입에는 다나 배에는 쓰다']);
+  assert.deepEqual(say(12), ['이겼다!']);
+  assert.deepEqual(say(19), ['드디어 혼인이구나']);
+  assert.deepEqual(SCENE_PROPS[2].map((p) => p.label), ['에베소', '서머나', '버가모', '두아디라']);
+  assert.deepEqual(SCENE_PROPS[3].map((p) => p.label), ['사데', '빌라델비아', '라오디게아']);
+  assert.ok(SCENE_PROPS[19].some((p) => p.kind === 'rider') && SCENE_PROPS[19].some((p) => p.kind === 'jesus'));
+  const m4 = REGIONS[3].map.join('');
+  assert.equal((m4.match(/E/g) || []).length, 24, '4장 이십사 장로');
+  assert.equal((m4.match(/F/g) || []).length, 7, '4장 일곱 등불');
+  const m21 = REGIONS[20].map.join('');
+  assert.equal((m21.match(/P/g) || []).length, 12, '21장 열두 진주 문');
 });

@@ -60,15 +60,17 @@ export const REGIONS = [
 import { MAPS } from './maps.js';
 import { WORLD_WILD, WORLD_BOSSES } from './species-world.js';
 import { THEMES } from './themes.js';
+import { SCENE_MAPS, SCENE_PROPS } from './scenes.js';
 
 for (const r of REGIONS) {
   r.theme = THEMES[r.id];
-  if (r.id === 1) continue;
+  r.props = SCENE_PROPS[r.id] || [];
+  if (r.id === 1) { r.map = SCENE_MAPS[1]; continue; }
   const wild = WORLD_WILD.filter((w) => w[1] === r.id).map((w) => w[0]);
   const boss = WORLD_BOSSES.find((b) => b[1] === r.id);
   Object.assign(r, {
     available: true,
-    map: MAPS[r.id],
+    map: SCENE_MAPS[r.id] || MAPS[r.id],
     wild,
     bossId: boss[0],
     bossLevel: Math.min(30, 5 + Math.round(r.id * 1.15)),

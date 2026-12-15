@@ -16,9 +16,9 @@ export function composeAvatar(avIn) {
   const g = new Map();
   const px = (x, y, c) => { if (x >= 0 && x < W && y >= 0 && y < H) g.set(x + ',' + y, c); };
   const rect = (x0, y0, x1, y1, c) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) px(x, y, c); };
-  const skin = SKIN[av.skin] || SKIN[0];
-  const hair = HAIR_COLORS[av.hairColor]?.c || HAIR_COLORS[0].c;
-  const top = CLOTH_COLORS[av.topColor] || CLOTH_COLORS[0];
+  const skin = av.skinHex || SKIN[av.skin] || SKIN[0];
+  const hair = av.hairHex || HAIR_COLORS[av.hairColor]?.c || HAIR_COLORS[0].c;
+  const top = av.topHex || CLOTH_COLORS[av.topColor] || CLOTH_COLORS[0];
   const bot = BOTTOM_COLORS[av.bottomColor] || BOTTOM_COLORS[0];
   const shoe = SHOE_COLORS[av.shoes] || SHOE_COLORS[0];
 
@@ -28,17 +28,19 @@ export function composeAvatar(avIn) {
   if (av.hair === 'curly') rect(3, 3, 12, 8, shade(hair, -0.15));
   if (av.hair === 'ponytail') { rect(12, 4, 13, 9, shade(hair, -0.15)); px(13, 10, shade(hair, -0.15)); }
 
-  // 2. 하의 + 신발
-  if (av.bottom === 'pants') { rect(5, 17, 7, 19, bot); rect(8, 17, 10, 19, bot); px(7, 19, shade(bot, -0.3)); px(8, 19, shade(bot, -0.3)); }
-  if (av.bottom === 'shorts') { rect(5, 17, 10, 18, bot); rect(5, 19, 6, 19, skin); rect(9, 19, 10, 19, skin); }
-  if (av.bottom === 'skirt') { rect(4, 17, 11, 18, bot); rect(4, 18, 11, 18, shade(bot, -0.15)); rect(5, 19, 6, 19, skin); rect(9, 19, 10, 19, skin); }
+  // 2. 하의 + 신발 (긴 겉옷이면 다리를 덮음)
+  const robe = av.top === 'robe';
+  if (robe) { rect(4, 17, 11, 19, top); rect(4, 19, 11, 19, shade(top, -0.12)); }
+  else if (av.bottom === 'pants') { rect(5, 17, 7, 19, bot); rect(8, 17, 10, 19, bot); px(7, 19, shade(bot, -0.3)); px(8, 19, shade(bot, -0.3)); }
+  else if (av.bottom === 'shorts') { rect(5, 17, 10, 18, bot); rect(5, 19, 6, 19, skin); rect(9, 19, 10, 19, skin); }
+  else if (av.bottom === 'skirt') { rect(4, 17, 11, 18, bot); rect(4, 18, 11, 18, shade(bot, -0.15)); rect(5, 19, 6, 19, skin); rect(9, 19, 10, 19, skin); }
   rect(4, 20, 6, 20, shoe); rect(9, 20, 11, 20, shoe);
-  if (av.bottom === 'pants') { rect(4, 20, 7, 20, shoe); rect(8, 20, 11, 20, shoe); }
+  if (av.bottom === 'pants' && !robe) { rect(4, 20, 7, 20, shoe); rect(8, 20, 11, 20, shoe); }
 
   // 3. 상의 + 팔
   const shirt = av.top === 'vest' ? '#fdfaf2' : top;
   rect(4, 11, 11, 16, shirt);
-  const longSleeve = av.top === 'hoodie';
+  const longSleeve = av.top === 'hoodie' || robe;
   for (const x of [3, 12]) {
     rect(x, 12, x, 13, shirt);
     rect(x, 14, x, 15, longSleeve ? shirt : skin);
@@ -51,15 +53,20 @@ export function composeAvatar(avIn) {
   }
   if (av.top === 'vest') { rect(4, 11, 5, 16, top); rect(10, 11, 11, 16, top); px(6, 14, shade(top, -0.3)); }
   if (av.top === 'hoodie') { rect(5, 11, 10, 11, shade(top, -0.2)); px(6, 12, '#fdfaf2'); px(9, 12, '#fdfaf2'); px(6, 13, '#fdfaf2'); px(9, 13, '#fdfaf2'); rect(6, 15, 9, 15, shade(top, -0.12)); }
+  if (robe) { rect(4, 16, 11, 16, top); px(7, 13, shade(top, -0.08)); px(8, 15, shade(top, -0.08)); }
+  if (av.sash) rect(4, 12, 11, 12, '#f1c232'); // 가슴의 금띠
   if (av.top !== 'hoodie') rect(7, 11, 8, 11, skin); // 목
 
   // 4. 얼굴
   rect(4, 3, 11, 10, skin);
   for (const [x, y] of [[4, 3], [11, 3], [4, 10], [11, 10]]) g.delete(x + ',' + y);
   rect(3, 6, 3, 7, skin); rect(12, 6, 12, 7, skin);
-  rect(6, 6, 6, 7, '#2b2230'); rect(9, 6, 9, 7, '#2b2230');
-  px(5, 8, '#ff9aa2'); px(10, 8, '#ff9aa2');
-  rect(7, 9, 8, 9, shade(skin, -0.3));
+  if (!av.noFace) {
+    rect(6, 6, 6, 7, av.closedEyes ? shade(skin, -0.35) : '#2b2230'); rect(9, 6, 9, 7, av.closedEyes ? shade(skin, -0.35) : '#2b2230');
+    if (av.closedEyes) { g.delete('6,6'); g.delete('9,6'); }
+    px(5, 8, '#ff9aa2'); px(10, 8, '#ff9aa2');
+    rect(7, 9, 8, 9, shade(skin, -0.3));
+  }
 
   // 5. 앞머리
   const hl = shade(hair, 0.25);
@@ -83,6 +90,7 @@ export function composeAvatar(avIn) {
     case 'cap': rect(4, 1, 11, 3, '#d9534f'); px(7, 1, '#f08080'); rect(9, 4, 13, 4, shade('#d9534f', -0.25)); px(7, 2, '#fdfaf2'); break;
     case 'flower': px(11, 2, '#f1c232'); px(10, 2, '#ff8fab'); px(12, 2, '#ff8fab'); px(11, 1, '#ff8fab'); px(11, 3, '#ff8fab'); break;
     case 'leafcrown': for (let x = 3; x <= 12; x++) px(x, 2, x % 2 ? '#6cc36c' : '#3e8e41'); px(4, 1, '#6cc36c'); px(7, 1, '#6cc36c'); px(10, 1, '#6cc36c'); break;
+    case 'crown': rect(5, 1, 10, 2, '#f1c232'); px(5, 0, '#f1c232'); px(7, 0, '#ffd86b'); px(8, 0, '#ffd86b'); px(10, 0, '#f1c232'); px(7, 2, '#e86a6a'); break;
     case 'scarf': rect(4, 11, 11, 12, '#e86a6a'); rect(10, 13, 11, 14, '#e86a6a'); px(5, 11, '#f5a3a3'); px(9, 12, '#c94c4c'); break;
     default: break;
   }
@@ -93,7 +101,7 @@ export function composeAvatar(avIn) {
     const [x, y] = k.split(',').map(Number);
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nk = (x + dx) + ',' + (y + dy);
-      if (!g.has(nk)) out.set(nk, OUTLINE);
+      if (!g.has(nk)) out.set(nk, av.outline || OUTLINE);
     }
   }
   // 가로 줄 단위로 합쳐 사각형 수 줄이기
@@ -116,7 +124,7 @@ export function composeAvatar(avIn) {
 export default function Avatar({ avatar, size = 64, anim = 'none', flip = false, title }) {
   const rects = useMemo(() => composeAvatar(avatar), [JSON.stringify(avatar)]);
   return (
-    <svg viewBox="-1.5 -1.5 19 25" width={size * (19 / 25)} height={size} shapeRendering="crispEdges"
+    <svg viewBox="-1.5 -1.5 19 25" width={size === 'fill' ? '100%' : size * (19 / 25)} height={size === 'fill' ? '100%' : size} shapeRendering="crispEdges"
       className={'avatar-svg ' + anim} style={{ transform: flip ? 'scaleX(-1)' : undefined }} role="img" aria-label={title || '내 캐릭터'}>
       <ellipse cx="8" cy="21.6" rx="6" ry="1.2" fill="#000" opacity=".15" shapeRendering="auto" />
       {rects.map((r, i) => <rect key={i} x={r.x} y={r.y} width={r.w} height={1.02} fill={r.c} />)}
