@@ -1,0 +1,26 @@
+// 지역별 맵 테마 (타일 색과 장식) — 무섭거나 어둡지 않은 밝은 색감
+// T: 막힌 장식(나무·바위 등)  c: 작은 장식(통과 불가)  w: 물(통과 불가)  g: 풀숲(야생 캐릭터 출현)  B: 보스
+export const THEMES = {
+  1: { path: '#ecd9a8', grass: '#7cc36a', grass2: '#5aa84a', block: '#5d9c4f', water: '#78c2e8', T: '🌲', c: '🕯️', B: '🗿' },
+  2: { path: '#f1e2b8', grass: '#8fd17a', grass2: '#f7a8c8', block: '#6aa55a', water: '#86cdea', T: '🌳', c: '🏠', B: '🔔' },
+  3: { path: '#e4dccf', grass: '#86c98b', grass2: '#68ad6e', block: '#5f9a63', water: '#8ccbe6', T: '🌲', c: '🚪', B: '🗝️' },
+  4: { path: '#f7f1ff', grass: '#d9ecff', grass2: '#ffd6f0', block: '#c9d8f5', water: '#bfe3ff', T: '☁️', c: '🌈', B: '🌈' },
+  5: { path: '#e8cfa6', grass: '#e9b9a2', grass2: '#d98f7a', block: '#b98b5e', water: '#9fd0e8', T: '📚', c: '📜', B: '📜' },
+  6: { path: '#f0e0b2', grass: '#d9d77a', grass2: '#bfbd5a', block: '#a7a28a', water: '#8ccbe6', T: '⛰️', c: '🪨', B: '🪨' },
+  7: { path: '#f7f3ea', grass: '#e6f2d6', grass2: '#c6e2a8', block: '#a9cf8f', water: '#a6dcf2', T: '🌴', c: '🕊️', B: '🕊️' },
+  8: { path: '#f2dcb0', grass: '#c9d98a', grass2: '#a9bf66', block: '#c4a27a', water: '#8ccbe6', T: '🪨', c: '🎺', B: '🎺' },
+  9: { path: '#e2dbef', grass: '#cbbfe6', grass2: '#b0a0d8', block: '#a899c4', water: '#a9d6f0', T: '🪨', c: '💎', B: '💎' },
+  10: { path: '#f6e6b5', grass: '#ffe08a', grass2: '#f5c84f', block: '#d8b55a', water: '#a6dcf2', T: '🌼', c: '🍯', B: '🍯' },
+  11: { path: '#f5e7c4', grass: '#a9dca2', grass2: '#86c47e', block: '#7fb37a', water: '#6fc1ea', T: '🌴', c: '🐚', B: '🏮' },
+  12: { path: '#e3e6ff', grass: '#c3c9f5', grass2: '#fff1a8', block: '#a9b0e6', water: '#b6d7ff', T: '⭐', c: '🌙', B: '⭐' },
+  13: { path: '#f6e9c6', grass: '#bfe3b4', grass2: '#9fd39a', block: '#d9c79a', water: '#5fb8e8', T: '🌴', c: '🦀', B: '🌊' },
+  14: { path: '#ecefe3', grass: '#a6d98e', grass2: '#ffffff', block: '#a7b6a0', water: '#9fd6f0', T: '🏔️', c: '🎵', B: '🎵' },
+  15: { path: '#eef7ff', grass: '#cdeefa', grass2: '#ffd9b8', block: '#b5dcef', water: '#9ee3f7', T: '❄️', c: '💠', B: '💠' },
+  16: { path: '#e9f0dc', grass: '#9fd68e', grass2: '#7cc36a', block: '#6aa55a', water: '#7ccbe8', T: '🌿', c: '⛲', B: '⛲' },
+  17: { path: '#f6e1b3', grass: '#e9cf8a', grass2: '#d9b766', block: '#d6b27a', water: '#9fd6f0', T: '🌵', c: '🏺', B: '🏺' },
+  18: { path: '#e6dfd5', grass: '#c9d6a8', grass2: '#adbf86', block: '#b9a996', water: '#9fd0e8', T: '🧱', c: '🏛️', B: '🏛️' },
+  19: { path: '#fff0d9', grass: '#ffd1dc', grass2: '#ffe9a8', block: '#f2b6a0', water: '#a6dcf2', T: '🎪', c: '🎉', B: '🎉' },
+  20: { path: '#efe8d6', grass: '#b8e0a0', grass2: '#ffc9d9', block: '#7fb37a', water: '#9fd6f0', T: '🌳', c: '🌷', B: '🌷' },
+  21: { path: '#fbf1d0', grass: '#fff6c2', grass2: '#d9f2ff', block: '#e6cf7a', water: '#b6e6ff', T: '💎', c: '🏰', B: '🏰' },
+  22: { path: '#eaf3d9', grass: '#9fdc8e', grass2: '#c9f0ff', block: '#6aa55a', water: '#6fc8f0', T: '🌳', c: '🍎', B: '🍎' },
+};

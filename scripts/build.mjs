@@ -5,6 +5,17 @@ import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
 const serve = process.argv.includes('--serve');
+// RQ_NO_CLOUD=1 npm run build → Firebase 설정을 비운 채로 빌드 (클라우드 저장 끔)
+const noCloud = process.env.RQ_NO_CLOUD === '1';
+const noCloudPlugin = {
+  name: 'no-cloud',
+  setup(b) {
+    b.onResolve({ filter: /firebase-config\.js$/ }, () => ({ path: 'firebase-config', namespace: 'no-cloud' }));
+    b.onLoad({ filter: /.*/, namespace: 'no-cloud' }, () => ({
+      contents: "export const firebaseConfig = {}; export const cloudEnabled = () => false;", loader: 'js',
+    }));
+  },
+};
 const opts = {
   entryPoints: ['src/main.jsx'],
   bundle: true,
@@ -16,6 +27,7 @@ const opts = {
   target: ['es2020', 'safari14'],
   define: { 'process.env.NODE_ENV': serve ? '"development"' : '"production"' },
   logLevel: 'info',
+  plugins: noCloud ? [noCloudPlugin] : [],
 };
 
 const html = (head, body) => `<!DOCTYPE html>

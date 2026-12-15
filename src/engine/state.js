@@ -3,10 +3,11 @@ import { REGIONS } from '../data/regions.js';
 import { DEFAULT_AVATAR } from '../data/avatar.js';
 import { LIB_ORDER, libVerse } from '../data/library.js';
 
-// 플레이 가능한 지역의 장(예: 1장) 구절 전체 — 포획 미션에서 랜덤 출제
-const regionChapterIds = () => {
-  const chapters = new Set(REGIONS.filter((r) => r.available).map((r) => r.chapter));
-  return LIB_ORDER.filter((id) => chapters.has(Number(id.split('.')[1])));
+// 열린 지역의 장 구절 전체 — 포획 미션에서 랜덤 출제 (지역에 들어갈 때마다 그 장이 추가됨)
+export const chapterVerseIds = (chapters) => LIB_ORDER.filter((id) => chapters.has(Number(id.split('.')[1])));
+const regionChapterIds = (regions) => {
+  const open = regions ? Object.entries(regions).filter(([, r]) => r.unlocked).map(([id]) => Number(id)) : [1];
+  return chapterVerseIds(new Set(open.length ? open : [1]));
 };
 
 export const SAVE_VERSION = 1;
@@ -14,7 +15,7 @@ export const SAVE_VERSION = 1;
 export function createInitialState(nowMs) {
   const verses = {};
   for (const v of DEFAULT_VERSES) verses[v.id] = structuredClone(v);
-  for (const id of regionChapterIds()) if (!verses[id]) verses[id] = libVerse(id);
+  for (const id of regionChapterIds(null)) if (!verses[id]) verses[id] = libVerse(id);
   const regions = {};
   for (const r of REGIONS) regions[r.id] = { unlocked: r.id === 1, cleared: false };
   return {
@@ -63,7 +64,7 @@ export function migrate(raw) {
     const rv = raw.verses?.[id];
     if (rv && !rv.edited) s.verses[id] = { ...rv, texts: { ...rv.texts, KRV: bv.texts.KRV } };
   }
-  for (const id of regionChapterIds()) if (!s.verses[id]) s.verses[id] = libVerse(id);
+  for (const id of regionChapterIds(s.regions)) if (!s.verses[id]) s.verses[id] = libVerse(id);
   for (const id of raw.deletedVerses || []) delete s.verses[id];
   s.version = SAVE_VERSION;
   return s;

@@ -134,13 +134,13 @@ ul.plain { padding-left: 18px; margin: 6px 0; }
 .region-card.cleared { border-color: var(--gold); }
 .region-no { font-size: 11px; color: var(--muted); }
 .region-title { font-size: 13px; }
-.map { display: grid; gap: 0; border: 3px solid #5b4636; border-radius: 10px; overflow: hidden; background: #a9d98f; user-select: none; }
+.map { display: grid; gap: 0; border: 3px solid #5b4636; border-radius: 10px; overflow: hidden; background: var(--grass, #a9d98f); user-select: none; }
 .tile { aspect-ratio: 1; display: grid; place-items: center; font-size: clamp(14px, 5vw, 26px); position: relative; }
-.t-p { background: #ecd9a8; background-image: radial-gradient(#e1c98f 1px, transparent 1.5px); background-size: 8px 8px; }
-.t-g { background: #7cc36a; background-image: radial-gradient(#5aa84a 2px, transparent 2.5px), radial-gradient(#94d483 2px, transparent 2.5px); background-size: 10px 10px, 10px 10px; background-position: 0 0, 5px 5px; }
-.t-T { background: #5d9c4f; }
-.t-c { background: #ecd9a8; }
-.t-w { background: #78c2e8; background-image: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,.35) 6px 8px); }
+.t-p { background: var(--path, #ecd9a8); background-image: radial-gradient(rgba(0,0,0,.07) 1px, transparent 1.5px); background-size: 8px 8px; }
+.t-g { background: var(--grass, #7cc36a); background-image: radial-gradient(var(--grass2, #5aa84a) 2px, transparent 2.5px), radial-gradient(rgba(255,255,255,.35) 2px, transparent 2.5px); background-size: 10px 10px, 10px 10px; background-position: 0 0, 5px 5px; }
+.t-T { background: var(--block, #5d9c4f); }
+.t-c { background: var(--path, #ecd9a8); }
+.t-w { background: var(--water, #78c2e8); background-image: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,.35) 6px 8px); }
 .t-B { background: #d9c3f0; animation: pulse 1.4s infinite alternate; }
 @keyframes pulse { to { background: #f3e6ff; } }
 .player { animation: bob 1s ease-in-out infinite; display: inline-block; }
@@ -278,3 +278,5 @@ ul.plain { padding-left: 18px; margin: 6px 0; }
 .google-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #fff; border-color: #dadce0; box-shadow: 0 2px 0 #dadce0; color: #3c4043; font-family: system-ui, sans-serif; font-weight: 600; }
 .cloud-resume { border-color: #b7d6f2; background: #f3f9ff; }
 .confirm-box { background: #fff8e8; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+
+.minimap { display: block; border-radius: 4px; border: 1px solid rgba(0,0,0,.15); margin-top: 2px; }

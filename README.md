@@ -13,6 +13,64 @@ npm run build    # dist/index.html 한 파일로 빌드 → 그대로 열거나 
 
 Node.js 18 이상이 필요합니다. 빌드 결과물은 파일 하나(`dist/index.html`)이므로 GitHub Pages, Netlify, Cloudflare Pages 같은 무료 정적 호스팅에 그대로 올릴 수 있습니다.
 
+## 22개 지역 지도
+
+모든 장(1~22장)을 플레이할 수 있습니다. 보스를 이기면 다음 장이 열리고, 지역에 처음 들어가면 그 장의 말씀(개역한글)이 학습 목록에 추가되어 포획 미션에서 랜덤으로 나옵니다.
+
+| 장 | 지역 | 야생 캐릭터 | 보스 |
+|---|---|---|---|
+| 1장 | 일곱 촛대의 세계 | 루미, 뭉글, 알오, 스텔라, 키키 | 촛대지기 골렘 (Lv.6) |
+| 2장 | 일곱 교회의 세계 I | 새싹이, 부엉 | 종탑 골렘 (Lv.7) |
+| 3장 | 일곱 교회의 세계 II | 똑똑, 말랑 | 열쇠탑 골렘 (Lv.8) |
+| 4장 | 하늘 보좌의 세계 | 반짝냥, 무지 | 무지개 구름 골렘 (Lv.10) |
+| 5장 | 두루마리의 세계 | 말이, 하프 | 도서관 골렘 (Lv.11) |
+| 6장 | 일곱 인의 세계 | 꾹꾹, 무화, 두루 | 고원 바위 골렘 (Lv.12) |
+| 7장 | 인침의 세계 | 종려, 퐁당 | 흰 들판 골렘 (Lv.13) |
+| 8장 | 일곱 나팔의 세계 I | 빵빠, 향기 | 나팔 계곡 골렘 (Lv.14) |
+| 9장 | 일곱 나팔의 세계 II | 풀잎, 메아 | 메아리 동굴 골렘 (Lv.15) |
+| 10장 | 작은 두루마리의 세계 | 꿀토, 책냥 | 꿀 언덕 골렘 (Lv.17) |
+| 11장 | 두 증인의 세계 | 반짝퐁, 올리 | 두 등대 골렘 (Lv.18) |
+| 12장 | 별과 용의 세계 | 별퐁, 달토, 날개 | 별자리 골렘 (Lv.19) |
+| 13장 | 바다와 땅의 세계 | 모래, 물결 | 파도 바위 골렘 (Lv.20) |
+| 14장 | 시온산의 세계 | 노래, 이삭 | 노래하는 산 골렘 (Lv.21) |
+| 15장 | 유리 바다의 세계 | 유리퐁, 거문냥 | 유리 호수 골렘 (Lv.22) |
+| 16장 | 일곱 대접의 세계 | 깨어, 참여우 | 일곱 샘 골렘 (Lv.23) |
+| 17장 | 광야의 비밀의 세계 | 선인, 비밀 | 사막 항아리 골렘 (Lv.25) |
+| 18장 | 무너진 성의 세계 | 나와, 맷돌, 등불말랑 | 옛 성터 골렘 (Lv.26) |
+| 19장 | 혼인 잔치의 세계 | 할렐, 기쁨토 | 축제 광장 골렘 (Lv.27) |
+| 20장 | 천 년의 세계 | 천년, 책부엉 | 천년 정원 골렘 (Lv.28) |
+| 21장 | 새 하늘 새 땅의 세계 | 눈물방울, 보석냥 | 진주 성문 골렘 (Lv.29) |
+| 22장 | 생명수 강의 세계 | 강퐁, 열매싹, 햇살 | 생명나무 골렘 (Lv.30) |
+
+<p>
+<img src="docs/maps/map-01.jpg" width="260" alt="1장 일곱 촛대의 세계">
+<img src="docs/maps/map-02.jpg" width="260" alt="2장 일곱 교회의 세계 I">
+<img src="docs/maps/map-03.jpg" width="260" alt="3장 일곱 교회의 세계 II">
+<img src="docs/maps/map-04.jpg" width="260" alt="4장 하늘 보좌의 세계">
+<img src="docs/maps/map-05.jpg" width="260" alt="5장 두루마리의 세계">
+<img src="docs/maps/map-06.jpg" width="260" alt="6장 일곱 인의 세계">
+<img src="docs/maps/map-07.jpg" width="260" alt="7장 인침의 세계">
+<img src="docs/maps/map-08.jpg" width="260" alt="8장 일곱 나팔의 세계 I">
+<img src="docs/maps/map-09.jpg" width="260" alt="9장 일곱 나팔의 세계 II">
+<img src="docs/maps/map-10.jpg" width="260" alt="10장 작은 두루마리의 세계">
+<img src="docs/maps/map-11.jpg" width="260" alt="11장 두 증인의 세계">
+<img src="docs/maps/map-12.jpg" width="260" alt="12장 별과 용의 세계">
+<img src="docs/maps/map-13.jpg" width="260" alt="13장 바다와 땅의 세계">
+<img src="docs/maps/map-14.jpg" width="260" alt="14장 시온산의 세계">
+<img src="docs/maps/map-15.jpg" width="260" alt="15장 유리 바다의 세계">
+<img src="docs/maps/map-16.jpg" width="260" alt="16장 일곱 대접의 세계">
+<img src="docs/maps/map-17.jpg" width="260" alt="17장 광야의 비밀의 세계">
+<img src="docs/maps/map-18.jpg" width="260" alt="18장 무너진 성의 세계">
+<img src="docs/maps/map-19.jpg" width="260" alt="19장 혼인 잔치의 세계">
+<img src="docs/maps/map-20.jpg" width="260" alt="20장 천 년의 세계">
+<img src="docs/maps/map-21.jpg" width="260" alt="21장 새 하늘 새 땅의 세계">
+<img src="docs/maps/map-22.jpg" width="260" alt="22장 생명수 강의 세계">
+</p>
+
+- 맵 데이터: `src/data/maps.js` (생성기 `node scripts/gen-maps.mjs`, 직접 고쳐도 됨)
+- 테마(색·장식): `src/data/themes.js` · 캐릭터: `src/data/species-world.js`
+- 맵 이미지는 `docs/maps/`에 있습니다.
+
 ## 오늘의 말씀 (하루 한 구절 순서대로)
 
 일일 퀘스트에 '오늘의 말씀'이 항상 들어갑니다. 시작 구절(기본 1:1, 퀘스트 화면에서 변경)부터 하루에 한 구절씩 순서대로 나옵니다.
@@ -124,7 +182,7 @@ tests/engine.test.mjs
 
 ## 확장 방법
 
-**새 지역(예: 2장) 열기**: `regions.js`에서 해당 지역에 `available: true`, `map`, `wild`, `bossId`, `bossLevel`, `bossRequires`, `clearReward`를 채웁니다. (1장 형식 참고)
+**지역 고치기**: 맵은 `src/data/maps.js`, 색·장식은 `themes.js`, 캐릭터는 `species-world.js`, 보스 레벨·보상은 `regions.js` 아래쪽 연결 코드에서 바꿉니다.
 
 **새 캐릭터**: `species.js`에 항목 추가(`region`, `grade`, `shape`, `colors`, `names`[진화 단계별], `verseId`). 그림은 `ui/Sprite.jsx`의 SVG 모양을 쓰며, 이미지 파일을 쓰려면 `image` 필드를 추가해서 Sprite에서 `<img>`로 반환하면 됩니다.
 

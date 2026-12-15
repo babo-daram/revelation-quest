@@ -16,7 +16,7 @@ function Face({ cx = 32, cy = 36, dark = '#3a2e39', scale = 1 }) {
   );
 }
 
-function Body({ shape, c, c2 }) {
+function Body({ shape, c, c2, top }) {
   const stroke = { stroke: '#3a2e39', strokeWidth: 2, strokeLinejoin: 'round' };
   switch (shape) {
     case 'flame':
@@ -61,9 +61,55 @@ function Body({ shape, c, c2 }) {
         <circle cx="32" cy="36" r="19" fill={c} />
         <path d="M24 18 q8 -6 16 0" fill={c2} />
       </g>);
+    case 'fish':
+      return (<g {...stroke}>
+        <path d="M48 38 L62 26 L60 38 L62 50Z" fill={c} />
+        <path d="M24 22 q8 -10 16 0" fill={c} />
+        <ellipse cx="30" cy="38" rx="22" ry="16" fill={c} />
+        <ellipse cx="34" cy="46" rx="12" ry="5" fill={c2} opacity=".7" stroke="none" />
+        <path d="M44 30 q3 8 0 16" fill="none" />
+      </g>);
+    case 'sprout':
+      return (<g {...stroke}>
+        <path d="M32 26 L32 14" fill="none" />
+        <path d="M32 16 q-14 -12 -20 -2 q10 8 20 2Z" fill="#7ccf6a" />
+        <path d="M32 14 q12 -14 20 -4 q-8 10 -20 4Z" fill="#9be38f" />
+        <circle cx="32" cy="42" r="19" fill={c} />
+        <path d="M18 36 q14 -8 28 0" fill="none" stroke={c2} strokeWidth="2" opacity=".6" />
+      </g>);
+    case 'turtle':
+      return (<g {...stroke}>
+        <ellipse cx="14" cy="54" rx="6" ry="4" fill={c2} /><ellipse cx="50" cy="54" rx="6" ry="4" fill={c2} />
+        <ellipse cx="32" cy="46" rx="26" ry="15" fill={c} />
+        <path d="M20 42 l6 -6 h12 l6 6 l-6 6 h-12Z" fill="none" stroke={c2} strokeWidth="2" />
+        <circle cx="32" cy="28" r="14" fill="#f6e3b0" />
+      </g>);
+    case 'owl':
+      return (<g {...stroke}>
+        <path d="M14 22 L18 8 L26 18Z M50 22 L46 8 L38 18Z" fill={c} />
+        <ellipse cx="32" cy="40" rx="21" ry="22" fill={c} />
+        <ellipse cx="32" cy="48" rx="12" ry="11" fill={c2} opacity=".8" />
+        <path d="M11 40 q-4 10 4 16 M53 40 q4 10 -4 16" fill="none" />
+        <path d="M30 41 l2 3 l2 -3Z" fill="#ff9f43" />
+      </g>);
+    case 'fox':
+      return (<g {...stroke}>
+        <path d="M50 52 q16 -4 12 -20 q-8 2 -12 10Z" fill={c} /><path d="M62 32 q-4 0 -6 4 q4 1 6 -4Z" fill="#fff" />
+        <path d="M12 28 L14 6 L28 20Z M52 28 L50 6 L36 20Z" fill={c} />
+        <path d="M16 24 L16 12 L24 20Z M48 24 L48 12 L40 20Z" fill="#fff" stroke="none" opacity=".8" />
+        <ellipse cx="32" cy="40" rx="21" ry="19" fill={c} />
+        <path d="M20 44 q12 14 24 0 q-12 4 -24 0Z" fill="#fff" stroke="none" />
+      </g>);
+    case 'jelly':
+      return (<g {...stroke}>
+        <path d="M10 56 Q8 18 32 16 Q56 18 54 56 q-5 -4 -11 0 q-5 -4 -11 0 q-5 -4 -11 0 q-5 -4 -11 0Z" fill={c} />
+        <ellipse cx="22" cy="26" rx="5" ry="3" fill="#fff" stroke="none" opacity=".7" />
+      </g>);
     case 'golem':
       return (<g {...stroke}>
-        <rect x="29" y="2" width="6" height="10" fill="#fff6e0" /><path d="M32 -4 q4 4 0 7 q-4 -3 0 -7Z" fill="#ffb347" />
+        {top
+          ? <text x="32" y="11" fontSize="15" textAnchor="middle" stroke="none">{top}</text>
+          : <><rect x="29" y="2" width="6" height="10" fill="#fff6e0" /><path d="M32 -4 q4 4 0 7 q-4 -3 0 -7Z" fill="#ffb347" /></>}
         <rect x="10" y="12" width="44" height="46" rx="10" fill={c} />
         <rect x="4" y="30" width="8" height="18" rx="3" fill={c} /><rect x="52" y="30" width="8" height="18" rx="3" fill={c} />
         <path d="M16 22 l6 4 M44 50 l6 -3" stroke="#8d6748" />
@@ -78,12 +124,13 @@ export default function Sprite({ speciesId, stage = 0, size = 72, silhouette = f
   if (!sp) return null;
   const c = silhouette ? '#b9b2c4' : sp.colors[Math.min(stage, sp.colors.length - 1)];
   const c2 = silhouette ? '#a59db3' : '#fffbe6';
-  const faceY = sp.shape === 'golem' ? 32 : sp.shape === 'cloud' ? 36 : sp.shape === 'flame' ? 42 : 38;
+  const FACE = { golem: [32, 32, 1], cloud: [32, 36, 1], flame: [32, 42, 1], fish: [26, 37, 0.9], sprout: [32, 44, 1], turtle: [32, 30, 0.75], owl: [32, 36, 1], fox: [32, 38, 1], jelly: [32, 38, 1] };
+  const face = FACE[sp.shape] || [32, 38, 1];
   return (
     <svg viewBox="-6 -8 76 76" width={size} height={size} className={`sprite ${anim}`} style={{ transform: flip ? 'scaleX(-1)' : undefined }} aria-label={silhouette ? '미발견 캐릭터' : sp.names[stage]}>
       <ellipse cx="32" cy="64" rx="18" ry="3.5" fill="#000" opacity=".12" />
-      <Body shape={sp.shape} c={c} c2={c2} />
-      {!silhouette && <Face cy={faceY} />}
+      <Body shape={sp.shape} c={c} c2={c2} top={silhouette ? null : sp.top} />
+      {!silhouette && <Face cx={face[0]} cy={face[1]} scale={face[2]} />}
       {silhouette && <text x="32" y="44" textAnchor="middle" fontSize="20" fill="#fff">?</text>}
       {!silhouette && stage >= 1 && (
         <g fill="#fff59d" stroke="#e6b800" strokeWidth="1">

@@ -2,6 +2,8 @@
 // grade: common(일반) / uncommon(고급) / rare(희귀) / special(특별) / boss(보스)
 // captureMission: 포획 시 출제 유형 (등급이 높을수록 어려움)
 
+import { WORLD_WILD, WORLD_BOSSES } from './species-world.js';
+
 export const GRADES = {
   common: { label: '일반', color: '#8bc48a', captureMission: 'wordpick', weight: 50 },
   uncommon: { label: '고급', color: '#6fa8dc', captureMission: 'blank', weight: 35 },
@@ -16,6 +18,10 @@ export const ELEMENTS = {
   word: { label: '말씀', icon: '📜' },
   star: { label: '별', icon: '⭐' },
   key: { label: '열쇠', icon: '🗝️' },
+  water: { label: '물', icon: '💧' },
+  flower: { label: '꽃', icon: '🌸' },
+  sound: { label: '노래', icon: '🎵' },
+  gem: { label: '보석', icon: '💎' },
 };
 
 export const SPECIES = {
@@ -62,6 +68,30 @@ export const SPECIES = {
     desc: '일곱 촛대의 숲을 지키는 오래된 돌 골렘. 말씀을 정확히 기억하는 자에게 길을 연다.',
   },
 };
+
+// ── 2~22장 캐릭터를 SPECIES에 추가 ──
+function tint(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (v) => Math.max(0, Math.min(255, Math.round(amt < 0 ? v * (1 + amt) : v + (255 - v) * amt)));
+  return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(f).map((v) => v.toString(16).padStart(2, '0')).join('');
+}
+const BASE_STATS = { common: [42, 9], uncommon: [45, 11], rare: [52, 13] };
+for (const [id, region, grade, element, shape, names, color, ref, desc] of WORLD_WILD) {
+  const [c, v] = ref.split(':');
+  const [hp, atk] = BASE_STATS[grade];
+  SPECIES[id] = {
+    id, region, grade, element, shape, names, desc,
+    colors: [color, tint(color, -0.12), tint(color, -0.25)],
+    verseId: `REV.${c}.${v}`, baseHp: hp + (region % 3) * 2, baseAtk: atk + (region % 2),
+  };
+}
+for (const [id, region, name, color, top, ref, desc] of WORLD_BOSSES) {
+  const [c, v] = ref.split(':');
+  SPECIES[id] = {
+    id, region, grade: 'boss', element: 'light', shape: 'golem', top, names: [name], colors: [color], desc,
+    verseId: `REV.${c}.${v}`, baseHp: 150 + region * 4, baseAtk: 10 + Math.round(region * 0.3),
+  };
+}
 
 export const COLLECTIBLE_IDS = Object.values(SPECIES)
   .filter((s) => s.grade !== 'boss')

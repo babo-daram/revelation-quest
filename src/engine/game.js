@@ -11,7 +11,7 @@ import { buildAchievements, FRAMES } from '../data/achievements.js';
 import { SPECIES, COLLECTIBLE_IDS, EVOLUTION_RULES, MAX_LEVEL, expToNext, statsOf } from '../data/species.js';
 import { REGIONS, regionById } from '../data/regions.js';
 import { validateAvatar, priceOf, itemKey } from '../data/avatar.js';
-import { inLibrary, nextLibId, libVerse } from '../data/library.js';
+import { inLibrary, nextLibId, libVerse, LIB_ORDER } from '../data/library.js';
 
 export const ACHIEVEMENTS = buildAchievements(COLLECTIBLE_IDS.length);
 
@@ -297,6 +297,10 @@ const HANDLERS = {
     if (!r || !s.regions[a.regionId]?.unlocked) return fail('잠긴 지역입니다');
     if (!r.available) return fail('아직 준비 중인 지역입니다');
     if (!s.stats.regionsExplored.includes(a.regionId)) s.stats.regionsExplored.push(a.regionId);
+    // 이 장의 구절을 학습 목록에 추가 (포획 미션·전투에서 출제, 사용자가 지운 구절은 제외)
+    for (const id of LIB_ORDER) {
+      if (Number(id.split('.')[1]) === r.chapter && !s.verses[id] && !s.deletedVerses.includes(id)) s.verses[id] = libVerse(id);
+    }
     return { ok: true };
   },
 

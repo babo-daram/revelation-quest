@@ -11,7 +11,20 @@ import { refOf, textOf } from '../data/verses.js';
 
 let recentCaptureVerses = []; // 최근 5개 구절은 다시 안 나오도록
 
-const TILE = { T: '🌲', c: '🕯️', w: '', B: '🗿', g: '', '.': '', S: '' };
+const tileEmoji = (theme, t) => ({ T: theme.T, c: theme.c, B: theme.B }[t] || '');
+const themeVars = (th) => ({ '--path': th.path, '--grass': th.grass, '--grass2': th.grass2, '--block': th.block, '--water': th.water });
+
+// 지역 카드용 작은 지도
+export function MiniMap({ region, size = 4 }) {
+  const th = region.theme;
+  const color = { T: th.block, c: th.path, w: th.water, g: th.grass, '.': th.path, S: th.path, B: '#e86a6a' };
+  const rows = region.map;
+  return (
+    <svg className="minimap" viewBox={`0 0 ${rows[0].length} ${rows.length}`} width={rows[0].length * size} height={rows.length * size} shapeRendering="crispEdges" aria-hidden="true">
+      {rows.flatMap((row, y) => row.split('').map((t, x) => <rect key={x + '-' + y} x={x} y={y} width="1" height="1" fill={color[t] || th.path} />))}
+    </svg>
+  );
+}
 const BLOCKED = new Set(['T', 'c', 'w']);
 
 // ───────── 모험하기 ─────────
@@ -41,12 +54,13 @@ export function Adventure({ back, startBattle }) {
             <button key={r.id} className={'region-card' + (locked ? ' locked' : '') + (st.cleared ? ' cleared' : '')} onClick={() => !locked && enter(r)} disabled={locked}>
               <div className="region-no">{r.id}장</div>
               <div className="region-title">{locked ? '🔒 ' : st.cleared ? '⭐ ' : ''}{r.title}</div>
+              {!locked && r.map && <MiniMap region={r} />}
               {!locked && !r.available && <div className="tag">준비 중</div>}
             </button>
           );
         })}
       </div>
-      <div className="muted small">각 지역의 보스를 이기면 다음 장이 해금돼요. 2장부터는 데이터만 추가하면 열리도록 구조가 준비되어 있어요.</div>
+      <div className="muted small">각 지역의 보스를 이기면 다음 장이 열려요. 지역에 처음 들어가면 그 장의 말씀이 학습 목록에 추가돼요.</div>
     </div>
   );
 }
@@ -80,7 +94,7 @@ function RegionMap({ region, back, startBattle }) {
     setPos({ x: nx, y: ny });
     if (t === 'B') {
       if (ownedHere < region.bossRequires) {
-        setInfo(`🗿 촛대지기 골렘: "이 숲의 친구 ${region.bossRequires}종을 만나고 오너라." (현재 ${ownedHere}종 포획)`);
+        setInfo(`${region.theme.B} ${SPECIES[region.bossId].names[0]}: "이곳의 친구 ${region.bossRequires}종을 만나고 오너라." (현재 ${ownedHere}종 포획)`);
       } else {
         setInfo('보스 전투를 시작합니다!');
         startBattle({ speciesId: region.bossId, level: region.bossLevel, isBoss: true, regionId: region.id });
@@ -113,10 +127,10 @@ function RegionMap({ region, back, startBattle }) {
   return (
     <div>
       <Header title={`${region.id}장 · ${region.title}`} onBack={back} right={<button className="btn ghost small" onClick={() => setShowLore(true)}>지역 정보</button>} />
-      <div className="map" style={{ gridTemplateColumns: `repeat(${region.map[0].length}, 1fr)` }}>
+      <div className="map" style={{ gridTemplateColumns: `repeat(${region.map[0].length}, 1fr)`, ...themeVars(region.theme) }}>
         {region.map.flatMap((row, y) => row.split('').map((t, x) => (
           <div key={x + ',' + y} className={'tile t-' + (t === '.' || t === 'S' ? 'p' : t)}>
-            {pos.x === x && pos.y === y ? <span className="player"><Avatar avatar={state.player.avatar} size={40} flip={facingLeft} /></span> : TILE[t]}
+            {pos.x === x && pos.y === y ? <span className="player"><Avatar avatar={state.player.avatar} size={40} flip={facingLeft} /></span> : tileEmoji(region.theme, t)}
           </div>
         )))}
       </div>
@@ -126,7 +140,7 @@ function RegionMap({ region, back, startBattle }) {
         <div><button onClick={() => move(-1, 0)} aria-label="왼쪽">◀</button><button onClick={() => move(1, 0)} aria-label="오른쪽">▶</button></div>
         <button onClick={() => move(0, 1)} aria-label="아래">▼</button>
       </div>
-      <div className="muted small center">이 지역 캐릭터 {ownedHere}/{region.wild.length}종 포획 · 보스 도전 조건 {region.bossRequires}종</div>
+      <div className="muted small center">이 지역 캐릭터 {ownedHere}/{region.wild.length}종 포획 · 보스 도전 조건 {region.bossRequires}종 · 보스 Lv.{region.bossLevel}</div>
 
       {showLore && (
         <Modal onClose={() => setShowLore(false)}>
