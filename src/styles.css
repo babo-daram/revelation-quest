@@ -270,3 +270,11 @@ ul.plain { padding-left: 18px; margin: 6px 0; }
 .ladder-step { flex: 1; min-width: 56px; text-align: center; font-size: 11px; padding: 6px 2px; border-radius: 8px; background: #efe7dc; color: var(--muted); font-family: var(--pixel); }
 .ladder-step.done { background: var(--green); color: #fff; }
 .ladder-step.now { background: var(--accent); color: #fff; box-shadow: 0 2px 0 #c97d36; }
+
+/* 클라우드 저장 */
+.cloud-chip { border: none; border-radius: 999px; padding: 2px 9px; font-size: 12px; background: #e8f4ff; color: #2b5d87; }
+.cloud-chip.signedOut { background: #fff1d6; color: #8a5a2b; }
+.cloud-chip.error, .cloud-chip.conflict { background: #fdeaea; color: #a33; }
+.google-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #fff; border-color: #dadce0; box-shadow: 0 2px 0 #dadce0; color: #3c4043; font-family: system-ui, sans-serif; font-weight: 600; }
+.cloud-resume { border-color: #b7d6f2; background: #f3f9ff; }
+.confirm-box { background: #fff8e8; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }

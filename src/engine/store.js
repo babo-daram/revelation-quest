@@ -97,6 +97,15 @@ export function createStore({ storage = safeLocalStorage(), clock = () => Date.n
       if (s) { state = ensureDaily(s, nowFor(s)); emit(); }
     },
 
+    // 클라우드에서 받은 기록으로 교체
+    replaceState(raw) {
+      const s = migrate(raw);
+      if (!s || !s.player || !s.verses) throw new Error('세이브 형식이 아닙니다');
+      state = ensureDaily(s, nowFor(s));
+      write(state);
+      emit();
+    },
+
     exportJson: () => JSON.stringify(state, null, 2),
     importJson(text) {
       const s = migrate(JSON.parse(text));

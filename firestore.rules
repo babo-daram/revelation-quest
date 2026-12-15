@@ -1,0 +1,23 @@
+rules_version = '2';
+// REVELATION QUEST 보안 규칙
+// - 로그인한 사람은 saves/{자기 uid} 문서만 읽고 쓰고 지울 수 있음
+// - 다른 사람 기록은 읽을 수도, 덮어쓸 수도 없음
+// - 저장 데이터 형식과 크기(약 0.9MB 미만)를 검사
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /saves/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['state', 'summary', 'rev', 'updatedAt'])
+        && request.resource.data.state is string
+        && request.resource.data.state.size() < 900000
+        && request.resource.data.rev is int
+        && request.resource.data.summary is map;
+    }
+    // 그 밖의 모든 경로는 차단
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

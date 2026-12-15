@@ -5,6 +5,7 @@ import { Adventure, BattleLobby, Battle } from './screens-play.jsx';
 import { Dex, Study, StudySession } from './screens-collect.jsx';
 import { SAVE_KEY } from '../engine/store.js';
 import { CharacterCreator } from './screens-avatar.jsx';
+import { CloudContext, ConflictModal } from './cloud-ui.jsx';
 
 function Router() {
   const { store, state } = useGame();
@@ -101,13 +102,16 @@ function NoticeLayer() {
   );
 }
 
-export default function App({ store }) {
+export default function App({ store, cloud = null }) {
   return (
     <GameContext.Provider value={store}>
-      <div className="app">
-        <Router />
-        <NoticeLayer />
-      </div>
+      <CloudContext.Provider value={cloud}>
+        <div className="app">
+          <Router />
+          <NoticeLayer />
+          <ConflictModal />
+        </div>
+      </CloudContext.Provider>
     </GameContext.Provider>
   );
 }

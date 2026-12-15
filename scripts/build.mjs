@@ -1,7 +1,8 @@
 // 빌드: dist/index.html 하나로 합쳐서 출력 (서버 없이 파일만 열어도 실행)
 // 개발: npm run dev → http://localhost:5173 (저장하면 자동 재빌드)
 import * as esbuild from 'esbuild';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 
 const serve = process.argv.includes('--serve');
 const opts = {
@@ -37,6 +38,7 @@ ${body}
 if (serve) {
   await mkdir('dev', { recursive: true });
   await writeFile('dev/index.html', html('<link rel="stylesheet" href="/main.css" />', '<script src="/main.js"></script>'));
+  if (existsSync('public')) await cp('public', 'dev', { recursive: true });
   const ctx = await esbuild.context(opts);
   await ctx.watch();
   const { port } = await ctx.serve({ servedir: 'dev', port: 5173 });
@@ -48,5 +50,6 @@ if (serve) {
   await mkdir('dist', { recursive: true });
   const safeJs = js.replace(/<\/script/gi, '<\\/script');
   await writeFile('dist/index.html', html(`<style>${css}</style>`, `<script>${safeJs}</script>`));
+  if (existsSync('public')) await cp('public', 'dist', { recursive: true }); // privacy.html 등
   console.log('✔ dist/index.html', Math.round((js.length + css.length) / 1024), 'KB');
 }

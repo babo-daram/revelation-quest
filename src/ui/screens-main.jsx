@@ -11,6 +11,7 @@ import { STREAK_MILESTONES } from '../data/quests.js';
 import { ACHIEVEMENT_CATEGORIES, FRAMES } from '../data/achievements.js';
 import { TRANSLATIONS, refOf, textOf } from '../data/verses.js';
 import { runSelfTest } from '../engine/selftest.js';
+import { CloudChip, CloudPanel } from './cloud-ui.jsx';
 
 const MENU = [
   { id: 'adventure', icon: '🗺️', label: '모험하기' },
@@ -65,6 +66,7 @@ export function Home({ go, startSession }) {
             <span className="chip-stat">🪙 {p.coins}</span>
             <span className="chip-stat">🎟️ {p.tickets}</span>
             <span className="chip-stat">🐾 {state.monsters.length}마리</span>
+            <CloudChip go={go} />
             {lead && <span className="chip-stat lead"><Sprite speciesId={lead.speciesId} stage={lead.stage} size={18} anim="none" /> 대표 동료</span>}
           </div>
         </div>
@@ -342,6 +344,8 @@ export function Settings({ back }) {
         </div>
         {msg && <div className="small">{msg}</div>}
       </div>
+
+      <CloudPanel />
 
       <div className="card">
         <div className="mini-title">성경 번역본</div>

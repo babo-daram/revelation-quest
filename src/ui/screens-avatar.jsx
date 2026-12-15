@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useGame, Header } from './common.jsx';
 import Avatar from './Avatar.jsx';
+import { CloudResume } from './cloud-ui.jsx';
 import {
   SKIN, HAIR_COLORS, CLOTH_COLORS, BOTTOM_COLORS, SHOE_COLORS, HAIR_STYLES, TOPS, BOTTOMS, ACCESSORIES,
   priceOf, itemKey, validateAvatar,
@@ -64,6 +65,9 @@ export function CharacterCreator({ first, done }) {
     <div className="creator">
       {first
         ? <div className="creator-intro"><div className="logo small-logo">REVELATION QUEST</div><p>말씀의 세계로 떠날 나의 모험가를 만들어 주세요!</p></div>
+        : null}
+      {first && <CloudResume />}
+      {first ? null
         : <Header title="🧑‍🌾 내 캐릭터 꾸미기" onBack={done} right={<span className="small">🪙 {p.coins}</span>} />}
 
       <div className="creator-stage">
