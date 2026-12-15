@@ -5,7 +5,7 @@ import { seededRng } from '../src/engine/rng.js';
 
 const H = 11, W = 13;
 // 성경 장면을 직접 그린 장은 src/data/scenes.js에 있으므로 건너뜀
-const SCENE_CHAPTERS = new Set([1, 2, 3, 4, 5, 10, 12, 15, 19, 21]);
+const SCENE_CHAPTERS = new Set([1, 2, 3, 4, 5, 6, 10, 11, 12, 15, 19, 21]);
 const WATER = { 7: 'pond', 11: 'sea', 13: 'sea', 16: 'pond', 20: 'pond', 22: 'river' };
 const SEED_OFFSET = {};
 const BLOCK = new Set(['T', 'c', 'w']);

@@ -101,6 +101,34 @@ export const SCENE_MAPS = {
     'TS...gg....BT',
     'TTTTTTTTTTTTT',
   ],
+  // 6장: 고원 — 첫째~넷째 인을 뗄 때 나온 네 말과 탄 자 (6:2-8)
+  6: [
+    'TTTTTTTTTTTTT',
+    'TXX.XX.XX.XXT',
+    'TXX.XX.XX.XXT',
+    'T...........T',
+    'Tgg.gggg..c.T',
+    'TgggggggTT.gT',
+    'Tgg.gggg.Tg.T',
+    'Tggg.ggg.g.gT',
+    'TS....gTT...T',
+    'T......g...BT',
+    'TTTTTTTTTTTTT',
+  ],
+  // 11장: 두 등대 해안 — 두 증인 (11:3)
+  11: [
+    'TTTTTTTTTTTTT',
+    'T.ggg.X.X.ggT',
+    'TSggg.X.X..gT',
+    'T.ggg.g.....T',
+    'T.Tg....w...T',
+    'T..........BT',
+    'T......TTT.gT',
+    'T.g.....TgTgT',
+    'Tggg...cgTTTT',
+    'TgwggwwwggT.T',
+    'TTTTTTTTTTTTT',
+  ],
   // 10장: 꿀 언덕 — 작은 책을 받아먹은 이 (10:9-10)
   10: [
     'TTTTTTTTTTTTT',
@@ -179,15 +207,27 @@ export const SCENE_MAPS = {
 export const SCENE_PROPS = {
   1: [{ x: 9, y: 2, w: 3, h: 3, kind: 'layhands', name: '인자 같은 이', say: '안수한다...', ref: '계 1:17' }],
   2: [
-    { x: 1, y: 1, w: 3, h: 2, kind: 'church', label: '에베소', color: '#e8a87c' },
-    { x: 4, y: 1, w: 3, h: 2, kind: 'church', label: '서머나', color: '#9ccfe8' },
-    { x: 7, y: 1, w: 3, h: 2, kind: 'church', label: '버가모', color: '#c3a6e0' },
-    { x: 10, y: 1, w: 3, h: 2, kind: 'church', label: '두아디라', color: '#f2c46b' },
+    { x: 1, y: 1, w: 3, h: 2, kind: 'church', label: '에베소', color: '#e8a87c', labelNear: true },
+    { x: 4, y: 1, w: 3, h: 2, kind: 'church', label: '서머나', color: '#9ccfe8', labelNear: true },
+    { x: 7, y: 1, w: 3, h: 2, kind: 'church', label: '버가모', color: '#c3a6e0', labelNear: true },
+    { x: 10, y: 1, w: 3, h: 2, kind: 'church', label: '두아디라', color: '#f2c46b', labelNear: true },
   ],
   3: [
-    { x: 2, y: 1, w: 3, h: 2, kind: 'church', label: '사데', color: '#b8c9a6' },
-    { x: 5, y: 1, w: 3, h: 2, kind: 'church', label: '빌라델비아', color: '#f5b0c0' },
-    { x: 8, y: 1, w: 3, h: 2, kind: 'church', label: '라오디게아', color: '#a6c8e8' },
+    { x: 2, y: 1, w: 3, h: 2, kind: 'church', label: '사데', color: '#b8c9a6', labelNear: true },
+    { x: 5, y: 1, w: 3, h: 2, kind: 'church', label: '빌라델비아', color: '#f5b0c0', labelNear: true },
+    { x: 8, y: 1, w: 3, h: 2, kind: 'church', label: '라오디게아', color: '#a6c8e8', labelNear: true },
+  ],
+  // 6:2 흰 말·활·면류관 / 6:4 붉은 말·큰 칼 / 6:5 검은 말·저울 / 6:8 청황색 말·이름은 사망
+  6: [
+    { x: 1, y: 1, w: 2, h: 2, kind: 'horseman', horse: '#ffffff', robe: '#fdfaf2', item: '🏹', crown: true, name: '흰 말을 탄 자', say: '흰 말 · 활을 가졌고 면류관을 받음', ref: '계 6:2' },
+    { x: 4, y: 1, w: 2, h: 2, kind: 'horseman', horse: '#d9534f', robe: '#f2c2b8', item: '🗡️', name: '붉은 말을 탄 자', say: '붉은 말 · 큰 칼을 받음', ref: '계 6:4' },
+    { x: 7, y: 1, w: 2, h: 2, kind: 'horseman', horse: '#3a3a44', robe: '#9a9aa8', item: '⚖️', name: '검은 말을 탄 자', say: '검은 말 · 손에 저울을 가짐', ref: '계 6:5' },
+    { x: 10, y: 1, w: 2, h: 2, kind: 'horseman', horse: '#c9d8a8', robe: '#b8c4b0', item: null, name: '청황색 말을 탄 자', say: '청황색 말 · 든 물건은 기록되지 않음 (이름은 사망)', ref: '계 6:8' },
+  ],
+  // 11:3 두 증인
+  11: [
+    { x: 6, y: 1, w: 1, h: 2, kind: 'witness', robe: '#ffffff', label: '증인', labelNear: true },
+    { x: 8, y: 1, w: 1, h: 2, kind: 'witness', robe: '#d64545', label: '증인', labelNear: true },
   ],
   4: [{ x: 5, y: 1, w: 3, h: 2, kind: 'throne', name: '보좌에 앉으신 이' }],
   5: [

@@ -109,3 +109,15 @@ test('21장 성곽: 20칸 모두 열두 기초석 중 하나, 12개가 각각 �
   assert.equal(used.size, 12);
   assert.equal(Object.values(WALL_STONES[21]).filter((v) => v.label).length, 12, '구간마다 번호 하나');
 });
+
+test('6장 네 말과 탄 자 / 11장 두 증인 / 2·3장 교회 이름은 가까이서만', async () => {
+  const { SCENE_PROPS } = await import('../src/data/scenes.js');
+  const h = SCENE_PROPS[6].filter((p) => p.kind === 'horseman');
+  assert.equal(h.length, 4);
+  assert.deepEqual(h.map((p) => p.say.split(' · ')[0]), ['흰 말', '붉은 말', '검은 말', '청황색 말']);
+  assert.deepEqual(h.map((p) => p.item), ['🏹', '🗡️', '⚖️', null]);
+  assert.deepEqual(h.map((p) => p.ref), ['계 6:2', '계 6:4', '계 6:5', '계 6:8']);
+  const w = SCENE_PROPS[11].filter((p) => p.kind === 'witness');
+  assert.deepEqual(w.map((p) => p.robe), ['#ffffff', '#d64545']);
+  assert.ok([...SCENE_PROPS[2], ...SCENE_PROPS[3]].every((p) => p.labelNear));
+});

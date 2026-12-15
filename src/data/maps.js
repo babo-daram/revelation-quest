@@ -1,19 +1,6 @@
 // 자동 생성: node scripts/gen-maps.mjs (손으로 고쳐도 됩니다)
 // T 막힌 장식  c 작은 장식  w 물  g 풀숲  . 길  S 시작  B 보스
 export const MAPS = {
-  6: [
-    'TTTTTTTTTTTTT',
-    'T....ggg....T',
-    'Tgg.gggg..c.T',
-    'TgggggggTT.BT',
-    'Tgg.gggg.Tg.T',
-    'Tggg.ggg.g.gT',
-    'T.g..gggTgg.T',
-    'TS....gTT...T',
-    'T......gT...T',
-    'T.........T.T',
-    'TTTTTTTTTTTTT',
-  ],
   7: [
     'TTTTTTTTTTTTT',
     'Tgggggg.gc..T',
@@ -51,19 +38,6 @@ export const MAPS = {
     'T..g...g...cT',
     'TT.T........T',
     'T..........cT',
-    'TTTTTTTTTTTTT',
-  ],
-  11: [
-    'TTTTTTTTTTTTT',
-    'T.ggggggg.ggT',
-    'TSgggggg...gT',
-    'T.ggg.g.....T',
-    'T.Tg....w...T',
-    'T..........BT',
-    'T......TTT.gT',
-    'T.g.....TgTgT',
-    'Tggg...cgTTTT',
-    'TgwggwwwggT.T',
     'TTTTTTTTTTTTT',
   ],
   13: [

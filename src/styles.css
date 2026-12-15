@@ -322,7 +322,7 @@ ul.plain { padding-left: 18px; margin: 6px 0; }
 .prop-rider .prop-horse { position: relative; }
 .prop-temple { position: relative; width: 100%; height: 100%; }
 .prop-glory { position: relative; width: 100%; height: 100%; display: grid; place-items: center; font-size: clamp(16px, 5vw, 30px); }
-.bubble { position: absolute; transform: translate(-50%, calc(-100% - 6px)); background: #fff; border: 2px solid #3a2e39; border-radius: 12px; padding: 4px 10px; font-size: clamp(11px, 3vw, 14px); display: flex; flex-direction: column; align-items: center; white-space: nowrap; z-index: 5; box-shadow: 0 3px 0 rgba(0,0,0,.15); animation: pop .25s ease; }
+.bubble { position: absolute; transform: translate(-50%, calc(-100% - 6px)); background: #fff; border: 2px solid #3a2e39; border-radius: 12px; padding: 4px 10px; font-size: clamp(11px, 3vw, 14px); display: flex; flex-direction: column; align-items: center; text-align: center; word-break: keep-all; z-index: 5; box-shadow: 0 3px 0 rgba(0,0,0,.15); animation: pop .25s ease; }
 .bubble b { font-size: .8em; color: #8a5a2b; font-family: var(--pixel); }
 .bubble small { font-size: .7em; color: var(--muted); }
 .bubble::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #3a2e39; }
@@ -340,3 +340,16 @@ ul.plain { padding-left: 18px; margin: 6px 0; }
 .stone-legend span { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 .stone-legend i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,.3); flex: none; }
 .map-wrap:has(.stone-legend) { margin-bottom: 78px; }
+
+.bubble.below { transform: translate(-50%, 8px); }
+.bubble.below::after { bottom: auto; top: -14px; border-top-color: transparent; border-bottom-color: #3a2e39; }
+.prop-rider.horseman .rider { left: 34%; top: -22%; width: 32%; height: 72%; }
+.prop-rider.horseman .held { position: absolute; left: 58%; top: 4%; font-size: clamp(11px, 3.4vw, 18px); z-index: 2; }
+.bubble { width: max-content; }
+
+.bubble.al-r { transform: translate(calc(-100% + 18px), calc(-100% - 6px)); }
+.bubble.al-l { transform: translate(-18px, calc(-100% - 6px)); }
+.bubble.below.al-r { transform: translate(calc(-100% + 18px), 8px); }
+.bubble.below.al-l { transform: translate(-18px, 8px); }
+.bubble.al-r::after { left: auto; right: 10px; transform: none; }
+.bubble.al-l::after { left: 10px; transform: none; }

@@ -21,7 +21,7 @@ const Glow = ({ color = 'rgba(255,240,170,.95)', size = '120%' }) => (
   <div className="glow" style={{ background: `radial-gradient(circle, ${color} 0%, rgba(255,240,170,.35) 45%, transparent 70%)`, width: size, height: size }} />
 );
 
-function Church({ label, color }) {
+function Church({ label, color, showLabel = true }) {
   return (
     <div className="prop-church">
       <svg viewBox="0 0 120 64" width="100%" height="78%" shapeRendering="crispEdges">
@@ -33,7 +33,7 @@ function Church({ label, color }) {
         <rect x="51" y="44" width="12" height="16" rx="5" fill="#8a5a3c" stroke="#3a2e39" strokeWidth="1.2" />
         {[26, 36, 74, 84].map((x) => <rect key={x} x={x} y="42" width="6" height="8" fill="#9fd0e8" stroke="#3a2e39" strokeWidth="1" />)}
       </svg>
-      <div className="prop-label">{label} 교회</div>
+      {showLabel && <div className="prop-label">{label} 교회</div>}
     </div>
   );
 }
@@ -79,16 +79,16 @@ function Dragon() {
   );
 }
 
-function Horse() {
+function Horse({ color = '#ffffff', mane = '#e8e0d0' }) {
   return (
     <svg viewBox="0 0 100 80" width="100%" height="70%" className="prop-horse" shapeRendering="crispEdges">
-      <path d="M18 40 Q10 30 16 18 L26 24 Q22 32 28 38Z" fill="#f4f4f4" stroke="#3a2e39" strokeWidth="2" />
-      <rect x="22" y="34" width="56" height="24" rx="10" fill="#ffffff" stroke="#3a2e39" strokeWidth="2" />
-      <path d="M70 38 L86 14 L96 20 L84 44Z" fill="#ffffff" stroke="#3a2e39" strokeWidth="2" />
-      <path d="M78 14 L84 8 L86 16" fill="#ffffff" stroke="#3a2e39" strokeWidth="2" />
-      <path d="M72 30 Q78 18 86 12" stroke="#e8e0d0" strokeWidth="5" fill="none" />
-      <circle cx="90" cy="20" r="1.8" fill="#2b2230" />
-      {[28, 40, 62, 72].map((x) => <rect key={x} x={x} y="56" width="6" height="20" fill="#ffffff" stroke="#3a2e39" strokeWidth="2" />)}
+      <path d="M18 40 Q10 30 16 18 L26 24 Q22 32 28 38Z" fill={mane} stroke="#3a2e39" strokeWidth="2" />
+      <rect x="22" y="34" width="56" height="24" rx="10" fill={color} stroke="#3a2e39" strokeWidth="2" />
+      <path d="M70 38 L86 14 L96 20 L84 44Z" fill={color} stroke="#3a2e39" strokeWidth="2" />
+      <path d="M78 14 L84 8 L86 16" fill={color} stroke="#3a2e39" strokeWidth="2" />
+      <path d="M72 30 Q78 18 86 12" stroke={mane} strokeWidth="5" fill="none" />
+      <circle cx="90" cy="20" r="1.8" fill={color === '#3a3a44' ? '#fff' : '#2b2230'} />
+      {[28, 40, 62, 72].map((x) => <rect key={x} x={x} y="56" width="6" height="20" fill={color} stroke="#3a2e39" strokeWidth="2" />)}
     </svg>
   );
 }
@@ -123,7 +123,7 @@ function Lamb() {
   );
 }
 
-export function PropArt({ p }) {
+export function PropArt({ p, near = true }) {
   switch (p.kind) {
     case 'layhands': // 1:17 오른손을 엎드린 요한에게 얹음
       return (
@@ -133,7 +133,7 @@ export function PropArt({ p }) {
           <div className="fig-prostrate"><Avatar avatar={NPC.john} size="fill" /></div>
         </div>
       );
-    case 'church': return <Church label={p.label} color={p.color} />;
+    case 'church': return <Church label={p.label} color={p.color} showLabel={!p.labelNear || near} />;
     case 'throne': return <Throne scroll={p.scroll} />;
     case 'lamb': return <Lamb />;
     case 'booker': return <div className="prop-fig"><Avatar avatar={NPC.booker} size="fill" /><span className="book">📖</span></div>;
@@ -159,13 +159,34 @@ export function PropArt({ p }) {
         </div>
       );
     case 'glory': return <div className="prop-glory"><Glow size="140%" /><span>✨</span></div>;
+    case 'horseman': { // 6장 네 말과 탄 자
+      const mane = p.horse === '#3a3a44' ? '#6a6a78' : p.horse === '#ffffff' ? '#e8e0d0' : '#ffffff';
+      return (
+        <div className="prop-rider horseman">
+          <div className="rider"><Avatar avatar={{ top: 'robe', topHex: p.robe, hair: 'short', hairColor: 0, acc: p.crown ? 'crown' : 'none', outline: '#4a3a32' }} size="fill" /></div>
+          {p.item && <span className="held">{p.item}</span>}
+          <Horse color={p.horse} mane={mane} />
+        </div>
+      );
+    }
+    case 'witness': // 11장 두 증인
+      return (
+        <div className="prop-fig tall">
+          <Avatar avatar={{ top: 'robe', topHex: p.robe, hair: 'long', hairColor: 0, outline: '#4a3a32' }} size="fill" />
+          {(!p.labelNear || near) && p.label && <div className="prop-label small">{p.label}</div>}
+        </div>
+      );
     default: return null;
   }
 }
 
-// 말하는 인물 근처(한 칸 이내)에 있는지
+// 인물·건물 근처(한 칸 이내)에 있는지
+export const isNear = (p, pos) => !!pos && pos.x >= p.x - 1 && pos.x <= p.x + p.w && pos.y >= p.y - 1 && pos.y <= p.y + p.h;
+// 말하는 인물 근처 — 여러 명이 가까우면 중심이 가장 가까운 인물
 export function talkingProp(region, pos) {
-  return (region.props || []).find((p) => p.say && pos.x >= p.x - 1 && pos.x <= p.x + p.w && pos.y >= p.y - 1 && pos.y <= p.y + p.h);
+  const cand = (region.props || []).filter((p) => p.say && isNear(p, pos));
+  const d = (p) => Math.abs(p.x + (p.w - 1) / 2 - pos.x) + Math.abs(p.y + (p.h - 1) / 2 - pos.y);
+  return cand.sort((a, b) => d(a) - d(b))[0];
 }
 
 const tileEmoji = (theme, t) => ({ T: theme.T, c: theme.c, B: theme.B }[t] || SCENE_TILES[t]?.emoji || '');
@@ -198,11 +219,11 @@ export default function MapView({ region, pos, playerAvatar, facingLeft, showAll
       <div className="props">
         {(region.props || []).map((p, i) => (
           <div key={i} className={'prop prop-' + p.kind} style={{ left: `${(p.x / W) * 100}%`, top: `${(p.y / H) * 100}%`, width: `${(p.w / W) * 100}%`, height: `${(p.h / H) * 100}%` }}>
-            <PropArt p={p} />
+            <PropArt p={p} near={showAllBubbles || isNear(p, pos)} />
           </div>
         ))}
         {(region.props || []).filter((p) => p.say && (showAllBubbles || p === near)).map((p, i) => (
-          <div key={'b' + i} className="bubble" style={{ left: `${((p.x + p.w / 2) / W) * 100}%`, top: `${(p.y / H) * 100}%` }}>
+          <div key={'b' + i} className={'bubble' + (p.y <= 1 ? ' below' : '') + (showAllBubbles ? '' : (p.x + p.w / 2) / W > 0.68 ? ' al-r' : (p.x + p.w / 2) / W < 0.32 ? ' al-l' : '')} style={{ left: `${((p.x + p.w / 2) / W) * 100}%`, top: `${((p.y <= 1 ? p.y + p.h : p.y) / H) * 100}%`, maxWidth: showAllBubbles ? `${(Math.max(p.w + 1, 3) / W) * 100}%` : '68%', minWidth: `${(Math.min(p.w + 1, 3) / W) * 100}%` }}>
             <b>{p.name}</b>
             <span>{p.say}</span>
             {p.ref && <small>{p.ref}</small>}
