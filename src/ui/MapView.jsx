@@ -1,6 +1,6 @@
 import React from 'react';
 import Avatar from './Avatar.jsx';
-import { SCENE_TILES, JEWELS } from '../data/scenes.js';
+import { SCENE_TILES, JEWELS, FOUNDATIONS, WALL_STONES } from '../data/scenes.js';
 
 // ───────── 장면 인물 (도트 캐릭터 프리셋) ─────────
 const ROBE = { top: 'robe', topHex: '#fdfaf2', outline: '#4a3a32' };
@@ -177,14 +177,18 @@ export default function MapView({ region, pos, playerAvatar, facingLeft, showAll
   const W = rows[0].length, H = rows.length;
   const near = pos ? talkingProp(region, pos) : null;
   let wallIndex = 0;
+  const stones = WALL_STONES[region.id];
   return (
     <div className="map-wrap" style={{ aspectRatio: `${W} / ${H}` }}>
       <div className="map" style={{ gridTemplateColumns: `repeat(${W}, 1fr)`, ...themeVars(region.theme) }}>
         {rows.flatMap((row, y) => row.split('').map((t, x) => {
           const def = SCENE_TILES[t];
           const cls = 'tile ' + (def?.cls || 't-' + (t === '.' || t === 'S' || t === 'X' || (def && !def.cls) ? 'p' : t));
-          const style = t === 'J' ? { background: JEWELS[wallIndex++ % JEWELS.length] } : undefined;
+          const ws = t === 'J' && stones ? stones[`${x},${y}`] : null;
+          const f = ws ? FOUNDATIONS[ws.stone] : null;
+          const style = t === 'J' ? { background: f ? (f.band ? `repeating-linear-gradient(0deg, ${f.color} 0 22%, ${f.band} 22% 34%)` : f.color) : JEWELS[wallIndex++ % JEWELS.length] } : undefined;
           let content = tileEmoji(region.theme, t);
+          if (ws?.label) content = <span className="stone-no">{ws.stone + 1}</span>;
           if (def?.npc) content = <span className="tile-npc"><Avatar avatar={def.npc === 'gateangel' ? NPC.angel : NPC[def.npc]} size="fill" />{def.npc === 'harp' && <i className="harp">🎵</i>}</span>;
           if (pos && pos.x === x && pos.y === y) content = <span className="player"><Avatar avatar={playerAvatar} size="fill" flip={facingLeft} /></span>;
           if (!pos && t === 'S') content = <span className="player"><Avatar avatar={playerAvatar} size="fill" /></span>;
@@ -205,6 +209,13 @@ export default function MapView({ region, pos, playerAvatar, facingLeft, showAll
           </div>
         ))}
       </div>
+      {stones && (
+        <div className="stone-legend" aria-label="열두 기초석">
+          {FOUNDATIONS.map((f, i) => (
+            <span key={f.name}><i style={{ background: f.band ? `repeating-linear-gradient(0deg, ${f.color} 0 22%, ${f.band} 22% 34%)` : f.color }} />{i + 1}. {f.name}</span>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

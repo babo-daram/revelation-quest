@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/build.mjs --serve",
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/engine.test.mjs tests/cloud.test.mjs tests/world.test.mjs"
+    "test": "node --test tests/engine.test.mjs tests/cloud.test.mjs tests/world.test.mjs tests/avatar.test.mjs"
   },
   "dependencies": {
     "firebase": "^13.5.1",

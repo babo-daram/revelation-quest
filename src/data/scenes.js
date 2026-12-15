@@ -208,5 +208,28 @@ export const SCENE_PROPS = {
   21: [{ x: 6, y: 3, w: 3, h: 2, kind: 'glory', name: '하나님의 영광' }],
 };
 
-// 열두 기초석 (21:19-20) — 성곽 칸 색
-export const JEWELS = ['#3f9e7a', '#3b6fd1', '#a9c4d6', '#2f9e5a', '#c96a5a', '#d6453d', '#f2d35b', '#7fcf9a', '#e8d27a', '#5fc6b0', '#4b6fd6', '#9b6fd1'];
+// 열두 기초석 (21:19-20, 개역한글 순서)
+export const FOUNDATIONS = [
+  { name: '벽옥', color: '#a8dcc8' }, // 1 — 수정처럼 맑은 빛 (21:11)
+  { name: '남보석', color: '#2549b8' }, // 2
+  { name: '옥수', color: '#d5dde6' }, // 3
+  { name: '녹보석', color: '#1e8449' }, // 4
+  { name: '홍마노', color: '#e59866', band: '#fbe3d3' }, // 5 — 띠 무늬
+  { name: '홍보석', color: '#c0392b' }, // 6
+  { name: '황옥', color: '#b7950b' }, // 7
+  { name: '녹옥', color: '#48c9b0' }, // 8
+  { name: '담황옥', color: '#f7dc6f' }, // 9
+  { name: '비취옥', color: '#82e05e' }, // 10
+  { name: '청옥', color: '#5dade2' }, // 11
+  { name: '자정', color: '#8e44ad' }, // 12
+];
+export const JEWELS = FOUNDATIONS.map((f) => f.color);
+
+// 21장 성곽 12구간: 왼쪽 위 모서리부터 시계 방향으로 첫째~열두째 기초석 (각 배열의 첫 칸에 번호 표시)
+const WALL_21 = [
+  [[3, 2], [4, 2], [3, 3]], [[6, 2]], [[8, 2]], [[10, 2], [11, 2], [11, 3]],
+  [[11, 5]], [[11, 7]], [[11, 9], [11, 10], [10, 10]], [[8, 10]],
+  [[6, 10]], [[4, 10], [3, 10], [3, 9]], [[3, 7]], [[3, 5]],
+];
+export const WALL_STONES = { 21: {} };
+WALL_21.forEach((cells, i) => cells.forEach(([x, y], k) => { WALL_STONES[21][`${x},${y}`] = { stone: i, label: k === 0 }; }));

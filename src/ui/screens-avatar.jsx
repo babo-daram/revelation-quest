@@ -3,11 +3,13 @@ import { useGame, Header } from './common.jsx';
 import Avatar from './Avatar.jsx';
 import { CloudResume } from './cloud-ui.jsx';
 import {
-  SKIN, HAIR_COLORS, CLOTH_COLORS, BOTTOM_COLORS, SHOE_COLORS, HAIR_STYLES, TOPS, BOTTOMS, ACCESSORIES,
+  SKIN, HAIR_COLORS, CLOTH_COLORS, BOTTOM_COLORS, SHOE_COLORS, HAIR_STYLES, TOPS, BOTTOMS, ACCESSORIES, EYES, MOUTHS,
   priceOf, itemKey, validateAvatar,
 } from '../data/avatar.js';
 
 const STYLE_ROWS = [
+  { cat: 'eyes', label: '눈', list: EYES },
+  { cat: 'mouth', label: '입', list: MOUTHS },
   { cat: 'hair', label: '헤어스타일', list: HAIR_STYLES },
   { cat: 'top', label: '상의', list: TOPS },
   { cat: 'bottom', label: '하의', list: BOTTOMS },
@@ -30,7 +32,7 @@ export function CharacterCreator({ first, done }) {
   const owned = (cat, id) => (priceOf(cat, id) || 0) === 0 || p.wardrobe.includes(itemKey(cat, id));
 
   const cycle = (row, dir) => {
-    const i = row.list.findIndex((x) => x.id === draft[row.cat]);
+    const i = Math.max(0, row.list.findIndex((x) => x.id === draft[row.cat]));
     const n = row.list[(i + dir + row.list.length) % row.list.length];
     setDraft({ ...draft, [row.cat]: n.id });
     setMsg('');
@@ -46,10 +48,11 @@ export function CharacterCreator({ first, done }) {
     const ownedIds = (row) => row.list.filter((x) => owned(row.cat, x.id)).map((x) => x.id);
     const ownedHair = HAIR_COLORS.map((_, i) => i).filter((i) => owned('hairColor', i));
     setDraft({
-      skin: pick(SKIN.map((_, i) => i)), hair: pick(ownedIds(STYLE_ROWS[0])), hairColor: pick(ownedHair),
-      top: pick(ownedIds(STYLE_ROWS[1])), topColor: pick(CLOTH_COLORS.map((_, i) => i)),
-      bottom: pick(ownedIds(STYLE_ROWS[2])), bottomColor: pick(BOTTOM_COLORS.map((_, i) => i)),
-      shoes: pick(SHOE_COLORS.map((_, i) => i)), acc: pick(ownedIds(STYLE_ROWS[3])),
+      skin: pick(SKIN.map((_, i) => i)), hair: pick(ownedIds(STYLE_ROWS[2])), hairColor: pick(ownedHair),
+      top: pick(ownedIds(STYLE_ROWS[3])), topColor: pick(CLOTH_COLORS.map((_, i) => i)),
+      bottom: pick(ownedIds(STYLE_ROWS[4])), bottomColor: pick(BOTTOM_COLORS.map((_, i) => i)),
+      shoes: pick(SHOE_COLORS.map((_, i) => i)), acc: pick(ownedIds(STYLE_ROWS[5])),
+      eyes: pick(EYES.map((e) => e.id)), mouth: pick(MOUTHS.map((m) => m.id)),
     });
     setMsg('');
   };
@@ -83,7 +86,7 @@ export function CharacterCreator({ first, done }) {
 
       <div className="card">
         {STYLE_ROWS.map((row) => {
-          const cur = row.list.find((x) => x.id === draft[row.cat]);
+          const cur = row.list.find((x) => x.id === draft[row.cat]) || row.list[0];
           const isOwned = owned(row.cat, cur.id);
           return (
             <div key={row.cat} className="sel-row">

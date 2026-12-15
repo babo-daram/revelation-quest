@@ -96,3 +96,16 @@ test('요청한 장면: 말풍선 대사와 장면 인물', async () => {
   const m21 = REGIONS[20].map.join('');
   assert.equal((m21.match(/P/g) || []).length, 12, '21장 열두 진주 문');
 });
+
+test('21장 성곽: 20칸 모두 열두 기초석 중 하나, 12개가 각각 한 구간씩 순서대로', async () => {
+  const { SCENE_MAPS, WALL_STONES, FOUNDATIONS } = await import('../src/data/scenes.js');
+  assert.deepEqual(FOUNDATIONS.map((f) => f.name), ['벽옥', '남보석', '옥수', '녹보석', '홍마노', '홍보석', '황옥', '녹옥', '담황옥', '비취옥', '청옥', '자정']);
+  assert.equal(new Set(FOUNDATIONS.map((f) => f.color)).size, 12, '색이 서로 달라야 함');
+  const walls = [];
+  SCENE_MAPS[21].forEach((r, y) => [...r].forEach((t, x) => { if (t === 'J') walls.push(`${x},${y}`); }));
+  assert.equal(walls.length, 20);
+  for (const k of walls) assert.ok(WALL_STONES[21][k], `${k} 칸에 기초석 지정`);
+  const used = new Set(Object.values(WALL_STONES[21]).map((v) => v.stone));
+  assert.equal(used.size, 12);
+  assert.equal(Object.values(WALL_STONES[21]).filter((v) => v.label).length, 12, '구간마다 번호 하나');
+});
