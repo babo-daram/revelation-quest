@@ -119,5 +119,6 @@ test('6장 네 말과 탄 자 / 11장 두 증인 / 2·3장 교회 이름은 가�
   assert.deepEqual(h.map((p) => p.ref), ['계 6:2', '계 6:4', '계 6:5', '계 6:8']);
   const w = SCENE_PROPS[11].filter((p) => p.kind === 'witness');
   assert.deepEqual(w.map((p) => p.robe), ['#ffffff', '#d64545']);
+  assert.ok(w.every((p) => !p.label), '증인 이름표 없음');
   assert.ok([...SCENE_PROPS[2], ...SCENE_PROPS[3]].every((p) => p.labelNear));
 });

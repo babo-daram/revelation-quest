@@ -226,8 +226,8 @@ export const SCENE_PROPS = {
   ],
   // 11:3 두 증인
   11: [
-    { x: 6, y: 1, w: 1, h: 2, kind: 'witness', robe: '#ffffff', label: '증인', labelNear: true },
-    { x: 8, y: 1, w: 1, h: 2, kind: 'witness', robe: '#d64545', label: '증인', labelNear: true },
+    { x: 6, y: 1, w: 1, h: 2, kind: 'witness', robe: '#ffffff' },
+    { x: 8, y: 1, w: 1, h: 2, kind: 'witness', robe: '#d64545' },
   ],
   4: [{ x: 5, y: 1, w: 3, h: 2, kind: 'throne', name: '보좌에 앉으신 이' }],
   5: [

@@ -173,7 +173,6 @@ export function PropArt({ p, near = true }) {
       return (
         <div className="prop-fig tall">
           <Avatar avatar={{ top: 'robe', topHex: p.robe, hair: 'long', hairColor: 0, outline: '#4a3a32' }} size="fill" />
-          {(!p.labelNear || near) && p.label && <div className="prop-label small">{p.label}</div>}
         </div>
       );
     default: return null;
@@ -219,7 +218,7 @@ export default function MapView({ region, pos, playerAvatar, facingLeft, showAll
       <div className="props">
         {(region.props || []).map((p, i) => (
           <div key={i} className={'prop prop-' + p.kind} style={{ left: `${(p.x / W) * 100}%`, top: `${(p.y / H) * 100}%`, width: `${(p.w / W) * 100}%`, height: `${(p.h / H) * 100}%` }}>
-            <PropArt p={p} near={showAllBubbles || isNear(p, pos)} />
+            <PropArt p={p} near={isNear(p, pos)} />
           </div>
         ))}
         {(region.props || []).filter((p) => p.say && (showAllBubbles || p === near)).map((p, i) => (
